@@ -1,1 +1,1 @@
-Welcome to the Documentations wiki!
+Welcome to the Home wiki!
