@@ -11,7 +11,7 @@ look for the latest version and pull it
 
 ### b. Setting Up Database
 
-i.   Download Postgres / Run the Docker Image  
+i.   Download Postgres / [Run Docker Image](https://github.com/N51Holdings/Documentations/wiki/Run-Postgres-Docker-Image-and-Setting-Up)  
 ii.  Install PSQL CLI  
 iii. Setup PATH in MAC/Windows [local]  
 iv.  
