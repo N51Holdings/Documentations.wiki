@@ -35,4 +35,15 @@ look for the latest version and pull it
 docker run --env-file ./env.list -p 8080:8080 wultra.jfrog.io/wultra-docker/powerauth-cloud:1.8.2
 ```
 
+### b. Additional Database Configuration (Adding Admin)
+
+1. Connect to Powerauth Database  
+   `\c powerauth`
+2. Verify the 'pa_cloud_user' table schema -- This ensures that the table has the necessary columns
+   `\d pa_cloud_user`
+3. If the 'password' column does not exist, add it 
+   `ALTER TABLE pa_cloud_user ADD COLUMN password VARCHAR(255);`
+4. Insert the 'system-admin' user with a BCrypt-hashed password 
+
+
 
