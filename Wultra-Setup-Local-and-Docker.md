@@ -12,7 +12,7 @@ look for the latest version and pull it
 ### b. Setting Up Database
 
 1. Download Postgres / [Run Docker Image](https://github.com/N51Holdings/Documentations/wiki/Run-Postgres-Docker-Image-and-Setting-Up)  
-2. Install PSQL CLI and Using Them    
+2. [Install PSQL and using them in cloud](https://github.com/N51Holdings/Documentations/wiki/Install-PSQL-and-Using-Them-in-Cloud)    
 3. Setup PATH in MAC/Windows [local]  
 4. Connect to PostgreSQL as the superuser  
      `psql -U postgres`  
@@ -26,3 +26,8 @@ look for the latest version and pull it
       `\c powerauth`  
 9. Grant all privileges on the 'public' schema to the 'powerauth' user  
       `GRANT ALL ON SCHEMA public TO powerauth;`  
+
+### b. Running The Power Auth Image
+
+
+
