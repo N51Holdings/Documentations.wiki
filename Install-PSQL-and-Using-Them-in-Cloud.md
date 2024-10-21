@@ -8,4 +8,4 @@ RESPONSE :
 
 RUN THIS COMMAND TO USE PSQL IN CLOUD:  
 
-`psql -h 172.17.0.2 -U postgres -p 5432`  
+`psql -h 23.234.3434.34 -U postgres -p 5432`  
