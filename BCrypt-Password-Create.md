@@ -5,7 +5,7 @@ pip install bcrypt
 
 import bcrypt
 
-password = b"N51AdminUser"  # Replace with your actual password
+password = b"Password"  # Replace with your actual password
 hashed = bcrypt.hashpw(password, bcrypt.gensalt())
 print(hashed.decode())
 ```
