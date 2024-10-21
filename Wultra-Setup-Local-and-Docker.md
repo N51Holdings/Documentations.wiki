@@ -83,7 +83,7 @@ Look for the latest version and pull it.
 
 ## 2. Creating Integration System User and Verification
 
-### Step 11: Create an integration system user via the PowerAuth Cloud API
+### Create an integration system user via the PowerAuth Cloud API
 *Replace 'YourSecurePassword' with the plaintext password you set for 'system-admin'*
 ```bash
 curl -X 'POST' \
@@ -95,7 +95,7 @@ curl -X 'POST' \
 }'
 ```
 
-### Optional Step 12: Verify the integration user creation in PostgreSQL
+### Optional Step: Verify the integration user creation in PostgreSQL
 Reconnect to PostgreSQL and check the 'pa_cloud_user' table:
 ```bash
 psql -U powerauth -d powerauth
