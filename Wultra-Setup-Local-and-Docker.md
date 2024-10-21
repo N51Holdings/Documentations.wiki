@@ -11,9 +11,18 @@ look for the latest version and pull it
 
 ### b. Setting Up Database
 
-i.   Download Postgres / [Run Docker Image](https://github.com/N51Holdings/Documentations/wiki/Run-Postgres-Docker-Image-and-Setting-Up)  
-ii.  Install PSQL CLI  
-iii. Setup PATH in MAC/Windows [local]  
-iv.  
-
- 
+1. Download Postgres / [Run Docker Image](https://github.com/N51Holdings/Documentations/wiki/Run-Postgres-Docker-Image-and-Setting-Up)  
+2. Install PSQL CLI and Using Them    
+3. Setup PATH in MAC/Windows [local]  
+4. Connect to PostgreSQL as the superuser  
+     `psql -U postgres`  
+5. Create the 'powerauth' database  
+     `CREATE DATABASE powerauth;`  
+6. Create the 'powerauth' user with an encrypted password  
+     `CREATE USER powerauth WITH ENCRYPTED PASSWORD 'your-secure-password';`  
+7. Grant all privileges on the 'powerauth' database to the 'powerauth' user  
+     `GRANT ALL PRIVILEGES ON DATABASE powerauth TO powerauth;` 
+8. Connect to the 'powerauth' database  
+      `\c powerauth`  
+9. Grant all privileges on the 'public' schema to the 'powerauth' user  
+      `GRANT ALL ON SCHEMA public TO powerauth;`  
