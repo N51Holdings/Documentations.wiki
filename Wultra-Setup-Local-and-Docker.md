@@ -29,7 +29,10 @@ look for the latest version and pull it
 
 ### b. Running The Power Auth Image
 
-1. Create env.list  
-2.  
+1. [Create env.list](https://github.com/N51Holdings/Documentations/wiki/env.list)  
+2. Run this Command to run the image  
+```bash
+docker run --env-file ./env.list -p 8080:8080 wultra.jfrog.io/wultra-docker/powerauth-cloud:1.8.2
+```
 
 
