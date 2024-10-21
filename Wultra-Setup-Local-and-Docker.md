@@ -29,5 +29,7 @@ look for the latest version and pull it
 
 ### b. Running The Power Auth Image
 
+1. Create env.list  
+2.  
 
 
