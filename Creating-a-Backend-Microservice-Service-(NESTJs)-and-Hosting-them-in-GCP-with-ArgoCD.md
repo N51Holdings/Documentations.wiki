@@ -156,5 +156,22 @@ COPY --from=development /usr/src/app/dist ./dist
 CMD ["node", "dist/main"]
 ```
 
+## Creating K8s in Organization
+
+> [Create a new repository in N51 Organization](https://github.com/organizations/N51Holdings/repositories/new) \
+> Choose `N51Holdings/k8s-template-service` as template and create them \
+> Replace `template` with service name and `namespace` with `n51` \
+
+## Save the Config command in Docker Repository
+
+```bash
+kubectl create configmap n51-classic-invest-service-config \
+--from-literal=APP_NAME=CLASSIC_INVEST_NOW \
+--from-literal=MONGODB_URI=[MONGODB URI] \
+--from-literal=RMQ_QUEUE_NAME=n51_classic_invest_queue \
+--from-literal=RMQ_TRANSPORT_URL=[TRANSPORT URL] \
+-n n51-services
+```
+
 
 
