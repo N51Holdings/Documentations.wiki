@@ -173,5 +173,8 @@ kubectl create configmap n51-classic-invest-service-config \
 -n n51-services
 ```
 
+## Login to ArgoCD
+
+1. [Login to ArgoCD](https://staging-deployment.n51.io/login?return_url=https%3A%2F%2Fstaging-deployment.n51.io%2Fapplications%3FappNamespace%3Dargocd%26showFavorites%3Dfalse%26proj%3D%26sync%3D%26autoSync%3D%26health%3D%26namespace%3D%26cluster%3D%26labels%3D)
 
 
