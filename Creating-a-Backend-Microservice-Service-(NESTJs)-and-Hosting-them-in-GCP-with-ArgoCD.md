@@ -1,0 +1,160 @@
+# Creating a Backend Service and Hosting them in GCP with ArgoCD
+
+
+## Creating a NESTJs Microservices
+
+```bash
+npm i -g @nestjs/cli
+nest new project-name
+```
+
+## Change Main.ts
+
+```typescript
+//main.ts
+import { Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { NestFactory } from '@nestjs/core';
+import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { AppModule } from './app.module';
+
+const logger = new Logger('Main');
+
+async function bootstrap() {
+  const appContext = await NestFactory.createApplicationContext(AppModule);
+  const configService = appContext.get(ConfigService);
+
+  const transportUrl = configService.get<any>('RMQ_TRANSPORT_URL');
+  const queueName = configService.get<any>('RMQ_QUEUE_NAME');
+  const appName = configService.get<any>('APP_NAME');
+
+  appContext.close();
+
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
+    AppModule,
+    {
+      transport: Transport.RMQ,
+      options: {
+        urls: [transportUrl],
+        queue: queueName,
+        queueOptions: {
+          durable: false,
+        },
+      },
+    },
+  );
+  logger.log(appName + ' is listening ... on host: Queue: ' + queueName);
+  await app.listen();
+}
+bootstrap();
+```
+
+## Change App.module
+
+```typescript
+import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { ClassicInvestorModule } from './classicinvestor/classicinvestor.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (config: ConfigService) => ({
+        uri: config.get<string>('MONGODB_URI'),
+      }),
+    }),
+    ClassicInvestorModule, [MODULE USED]
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
+```
+
+## Add cloudbuild.yaml file
+
+> Remeber to change the service name
+
+```yaml
+# Logging option
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _ENV: prod
+  _IMAGE_NAME: template-service
+# [START cloudbuild_quickstart_build]
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'build',
+        '--cache-from',
+        'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:latest',
+        '-t',
+        'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:$SHORT_SHA',
+        '-t',
+        'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:latest',
+        '-t',
+        'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:develop',
+        '.',
+      ]
+images:
+  [
+    'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:$SHORT_SHA',
+    'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:latest',
+    'asia-southeast1-docker.pkg.dev/n51-platfrom/repo/$_IMAGE_NAME:develop',
+  ]
+# [END cloudbuild_quickstart_build]
+```
+## Add Docker
+
+```dockerfile
+###################
+# BUILD FOR LOCAL DEVELOPMENT
+###################
+
+FROM node:20-bullseye-slim AS development
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . . 
+
+RUN npm run build
+
+###################
+# PRODUCTION
+###################
+
+FROM node:20-bullseye-slim as production
+
+ARG NODE_ENV=production
+ENV NODE_ENV=${NODE_ENV}
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN yarn install --only=prod
+
+COPY . .
+
+COPY --from=development /usr/src/app/dist ./dist
+
+CMD ["node", "dist/main"]
+```
+
+
+
