@@ -95,6 +95,11 @@ RMQ_TRANSPORT_URL=amqp://guest:guest@0.0.0.0:5672
 RMQ_USER_QUEUE_NAME=n51_user_queue
 ```
 
+### Install Microservice Dependencies
+
+```bash
+yarn add @nestjs/config @nestjs/microservices @nestjs/mongoose mongoose amqplib amqp-connection-manager
+```
 
 
 ## Add cloudbuild.yaml file
@@ -172,12 +177,6 @@ COPY . .
 COPY --from=development /usr/src/app/dist ./dist
 
 CMD ["node", "dist/main"]
-```
-
-### Install Microservice Dependencies
-
-```bash
-yarn add @nestjs/config @nestjs/microservices @nestjs/mongoose
 ```
 
 ## Creating K8s in Organization
