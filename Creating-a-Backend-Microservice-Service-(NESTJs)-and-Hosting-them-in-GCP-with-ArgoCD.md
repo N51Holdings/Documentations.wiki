@@ -199,4 +199,15 @@ kubectl create configmap n51-classic-invest-service-config \
 
 1. [Login to ArgoCD](https://staging-deployment.n51.io/login?return_url=https%3A%2F%2Fstaging-deployment.n51.io%2Fapplications%3FappNamespace%3Dargocd%26showFavorites%3Dfalse%26proj%3D%26sync%3D%26autoSync%3D%26health%3D%26namespace%3D%26cluster%3D%26labels%3D)
 
+## Connect Repository
+
+1. Go To Settings
+2. Connect Repo
+3. **Name** : Service Name {Example : classic-invest-service}
+4. **Project** - Default
+5. Copy K-8s Repository URL as SSH and paste in **Repository URL**
+6. Copy Argo SSH Key from here [Argo SSH](https://github.com/N51Holdings/docker/blob/main/argo_ssh.key) and paste it into **SSH private key data**
+7. Enter Connect
+
+
 
