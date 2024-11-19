@@ -211,3 +211,43 @@ kubectl create configmap n51-classic-invest-service-config \
 
 
 
+## Creating new Application
+
+1. Go to Settings
+2. Then Application
+3. Click + New App
+4. Click Edit as YAML
+5. Go to K8s Repository > application.yaml and copy this and paste it in the above step
+6. Go Down > **Cluster URL**  choose NAME (in cluster)
+7. Then click CREATE
+
+---
+
+## Creating Config
+
+1. Open GCP
+2. Go to Kubernetes Engine > [Clusters](https://console.cloud.google.com/kubernetes/list/overview?project=n51-platfrom)
+3. Choose N51-Staging/Production
+4. Choose Conect
+5. Run in Cloud Shell
+6. Press Enter
+7. Press Authorize
+8. Copy the create kubernetes config command from docker repo
+9. Close the shell
+---
+
+## Connect Repositories in GCP
+
+1. Go to Cloud Build
+2. Navigate to Triggers in side navbar
+3. Connect Repositories
+4. Select source code management provider - Github > Continue > Auh
+5. Select Backend Service Source Code Repository and Connect
+6. Click Create Trigger
+7. **Name **- service-name
+8. Description - Development
+9. Create
+10. Go to Triggers
+11. Choose your service and click RUN
+12. Then Run Trigger
+
