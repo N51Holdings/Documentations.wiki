@@ -57,7 +57,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { MongooseModule } from '@nestjs/mongoose';
-import { ClassicInvestorModule } from './classicinvestor/classicinvestor.module';
 
 @Module({
   imports: [
@@ -71,7 +70,7 @@ import { ClassicInvestorModule } from './classicinvestor/classicinvestor.module'
         uri: config.get<string>('MONGODB_URI'),
       }),
     }),
-    ClassicInvestorModule, [MODULE USED]
+    // Modules Used Here
   ],
   controllers: [AppController],
   providers: [AppService],
@@ -90,7 +89,7 @@ APP_FRONTEND_URL="https://staging.n51.io/"
 MONGODB_URI=
 
 # RabbitMQ
-RMQ_QUEUE_NAME=n51_classic_invest_queue
+RMQ_QUEUE_NAME=n51_service_name_queue
 RMQ_TRANSPORT_URL=amqp://guest:guest@0.0.0.0:5672
 RMQ_USER_QUEUE_NAME=n51_user_queue
 ```
