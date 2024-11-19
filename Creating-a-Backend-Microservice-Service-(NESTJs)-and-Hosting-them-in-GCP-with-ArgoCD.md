@@ -251,3 +251,9 @@ kubectl create configmap n51-classic-invest-service-config \
 11. Choose your service and click RUN
 12. Then Run Trigger
 
+## To Create Another for Production
+
+1. Connect Repository
+2. Create Application [**REMEMBER TO CHANGE THE PATH TO PRODUCTION**] 
+3. Create Config
+---
