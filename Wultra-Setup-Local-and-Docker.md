@@ -2,7 +2,7 @@
 
 ## 1. Installing Server Side Components
 
-### a. Login to Jfrog Artifact Registry and Pull Docker Image
+### a. Login to Jfrog ([Credentials](https://docs.google.com/document/d/1sgJKjz0QXedsNmamNGQmGqTAtkkBLLt3Ms2QwBCTHHo/edit?tab=t.0#heading=h.1yi76brugyiu)) Artifact Registry and Pull Docker Image
 
 ```bash
 docker login wultra.jfrog.io
