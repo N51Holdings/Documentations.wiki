@@ -1,6 +1,6 @@
 # Installing PSQL and Using them in Cloud  
 
-`docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' docker-postgres`  
+`docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' docker-postgres(image name)`  
 
 RESPONSE :  
 
