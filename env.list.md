@@ -15,3 +15,11 @@ ENROLLMENT_SERVER_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/pow
 ENROLLMENT_SERVER_DATASOURCE_USERNAME=powerauth
 ENROLLMENT_SERVER_DATASOURCE_PASSWORD=Sanjeev2525
 ```
+
+# IMPORTANT FOR LINUX MACHINE USE : 
+
+`_**jdbc:postgresql://172.17.0.2:5432/powerauth**_`
+
+As Datasource URL
+
+
