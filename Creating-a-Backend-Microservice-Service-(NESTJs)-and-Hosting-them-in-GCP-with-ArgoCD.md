@@ -217,7 +217,7 @@ kubectl create configmap n51-classic-invest-service-config \
 2. Then Application
 3. Click + New App
 4. Click Edit as YAML
-5. Go to K8s Repository > application.yaml and copy this and paste it in the above step
+5. Go to K8s Repository > application.yaml and copy this and paste it in the above step [DO NOT COPY THE DEVELOPEMENT.YAML]
 6. Go Down > **Cluster URL**  choose NAME (in cluster)
 7. Then click CREATE
 
